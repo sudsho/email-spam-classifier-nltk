@@ -1,0 +1,29 @@
+# config for spam classifier
+data:
+  csv_path: data/spam.csv
+  text_col: text
+  label_col: label
+  test_size: 0.2
+  random_state: 42
+
+preprocess:
+  lowercase: true
+  remove_stopwords: true
+  lemmatize: true
+  min_token_len: 2
+
+vectorizer:
+  max_features: 5000
+  ngram_range: [1, 2]
+  min_df: 2
+  sublinear_tf: true
+
+model:
+  type: multinomial_nb  # or logreg
+  alpha: 0.1
+  logreg_c: 1.0
+
+paths:
+  model_dir: models
+  vectorizer_file: models/tfidf.joblib
+  classifier_file: models/clf.joblib
