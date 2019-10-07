@@ -42,7 +42,6 @@ def get_stopwords():
             from nltk.corpus import stopwords
             _STOP = set(stopwords.words("english"))
         except Exception:
-            # minimal fallback list
             _STOP = set("a an the is are was were be been being of in on at to for with by and or but if not no".split())
     return _STOP
 
@@ -56,3 +55,31 @@ def get_lemmatizer():
         except Exception:
             _LEMMA = None
     return _LEMMA
+
+
+def preprocess(text, remove_stopwords=True, lemmatize=True, min_token_len=2):
+    """full pipeline: basic_clean -> tokenize -> filter stopwords -> lemmatize.
+
+    returns a single space-joined string ready for a sklearn vectorizer.
+    """
+    cleaned = basic_clean(text)
+    if not cleaned:
+        return ""
+    toks = tokenize(cleaned)
+
+    if remove_stopwords:
+        stop = get_stopwords()
+        toks = [t for t in toks if t not in stop]
+
+    toks = [t for t in toks if len(t) >= min_token_len]
+
+    if lemmatize:
+        lemma = get_lemmatizer()
+        if lemma is not None:
+            toks = [lemma.lemmatize(t) for t in toks]
+
+    return " ".join(toks)
+
+
+def preprocess_batch(texts, **kwargs):
+    return [preprocess(t, **kwargs) for t in texts]
