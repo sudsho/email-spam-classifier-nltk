@@ -19,7 +19,7 @@ vectorizer:
   sublinear_tf: true
 
 model:
-  type: multinomial_nb  # or logreg
+  model_type: multinomial_nb  # or logreg
   alpha: 0.1
   logreg_c: 1.0
 
