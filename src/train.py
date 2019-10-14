@@ -5,13 +5,13 @@ import logging
 
 import joblib
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report
 
 from src.config import load as load_config
 from src.data import load_csv
 from src.preprocess import preprocess_batch
 from src.vectorize import build_vectorizer
 from src.model import build_model
+from src.evaluate import evaluate, print_report
 
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -52,7 +52,8 @@ def main(config_path):
     model.fit(X_train, y_train)
 
     preds = model.predict(X_test)
-    print(classification_report(y_test, preds, target_names=["ham", "spam"]))
+    metrics = evaluate(y_test, preds)
+    print_report(metrics)
 
     out_dir = cfg["paths"]["model_dir"]
     if not os.path.exists(out_dir):
