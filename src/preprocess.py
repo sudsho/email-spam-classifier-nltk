@@ -67,11 +67,12 @@ def preprocess(text, remove_stopwords=True, lemmatize=True, min_token_len=2):
         return ""
     toks = tokenize(cleaned)
 
+    # filter early so stopword/lemma calls aren't done on noise
+    toks = [t for t in toks if t.isalpha() and len(t) >= min_token_len]
+
     if remove_stopwords:
         stop = get_stopwords()
         toks = [t for t in toks if t not in stop]
-
-    toks = [t for t in toks if len(t) >= min_token_len]
 
     if lemmatize:
         lemma = get_lemmatizer()
