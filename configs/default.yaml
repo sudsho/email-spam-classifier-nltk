@@ -13,7 +13,7 @@ preprocess:
   min_token_len: 2
 
 vectorizer:
-  max_features: 5000
+  max_features: 6000
   ngram_range: [1, 2]
   min_df: 2
   sublinear_tf: true
