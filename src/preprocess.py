@@ -45,6 +45,12 @@ def get_stopwords():
             _STOP = _fallback_stopwords()
         except Exception:
             _STOP = _fallback_stopwords()
+        # extend with sms / texting noise tokens
+        try:
+            from src.stopwords_extra import EXTRA_STOPWORDS
+            _STOP = _STOP.union(EXTRA_STOPWORDS)
+        except Exception:
+            pass
     return _STOP
 
 
