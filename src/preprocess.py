@@ -41,9 +41,19 @@ def get_stopwords():
         try:
             from nltk.corpus import stopwords
             _STOP = set(stopwords.words("english"))
+        except LookupError:
+            _STOP = _fallback_stopwords()
         except Exception:
-            _STOP = set("a an the is are was were be been being of in on at to for with by and or but if not no".split())
+            _STOP = _fallback_stopwords()
     return _STOP
+
+
+def _fallback_stopwords():
+    return set(
+        "a an the is are was were be been being of in on at to for with by and or "
+        "but if not no this that these those i you he she it we they me him her us "
+        "them my your his hers our their".split()
+    )
 
 
 def get_lemmatizer():
