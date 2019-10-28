@@ -47,7 +47,12 @@ def predict_route():
     if not text:
         return jsonify({"error": "missing 'text' field"}), 400
 
-    label, proba = predict.predict_one(text)
+    try:
+        label, proba = predict.predict_one(text)
+    except Exception as exc:
+        log.exception("predict failed")
+        return jsonify({"error": str(exc)}), 500
+
     return jsonify({
         "label": label,
         "spam_probability": proba,
